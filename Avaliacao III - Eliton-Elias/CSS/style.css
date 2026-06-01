@@ -1,0 +1,172 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    /* Deixei o fundo branco puro*/
+    background-color: #ffffff;
+}
+
+/* HEADER*/
+header {
+    background-color: #2e2e2e;
+    color: white;
+    padding: 15px 40px;
+    /* Dei um espacinho nas laterais */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+/* LOGO*/
+header>a {
+    /* Botei Color white porque o <a> já vem com uma cor padrão que é azul*/
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+/* MENU: Links do topo */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+
+    /* Ajustei o espaço para os links ficarem juntos como na foto */
+}
+
+nav ul li a {
+    color: #ccc;
+    /* Usei um cinza claro para os links */
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav ul li a:hover {
+    color: white;
+    /* Quando passa o mouse, ele acende em branco */
+}
+
+/* TITULO: Section Flexbox */
+h3 {
+    text-align: center;
+    margin: 40px 0 20px 0;
+    font-size: 22px;
+    font-family: monospace;
+    /* Usei essa fonte porque ela parece com a do professor*/
+    letter-spacing: 1px;
+}
+
+/* GALERIA*/
+section {
+    width: 96%;
+    /* Deixei quase a tela toda */
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    /* Alinha na esquerda para a última foto não ficar perdida no meio */
+    justify-content: flex-start;
+    gap: 1.25%;
+    /* Espaço calculado para caberem 5 fotos certinho */
+}
+
+/* CARDS*/
+article {
+    /* Fiz a conta para caberem exatamente 5 imagens lado a lado */
+    flex: 0 0 19%;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+article img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+article p {
+    color: #252525;
+    /* Legenda cinza bem clarinha */
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+
+/* TELA MINIMIZADA (MOBILE)
+   Tudo aqui dentro só funciona quando a gente diminui a tela do navegador.*/
+@media (max-width: 768px) {
+
+    /* HEADER: Organizei o topo */
+    header {
+        /* Fiz isso para alinhar o Logo e o Menu pelo topo, assim nenhum fica desalinhado. */
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    /* LOGO*/
+    header>a {
+        background-color: transparent;
+        padding: 0;
+        /* Coloquei 3rem para o texto do Logo ficar enorme*/
+        font-size: 3rem;
+        /* Usei 900 para a letra ficar bem gorda/negrita. */
+        font-weight: 900;
+        /* Dei um espacinho na direita pro menu não grudar na palavra Logo. */
+        margin-right: 20px;
+    }
+
+    /* MENU*/
+    nav ul {
+        /* Mudei para column pro menu deixar de ser de ladinho e virar uma lista em pé. */
+        flex-direction: column;
+        /* Centralizei as caixinhas dos links. */
+        align-items: center;
+        /* Deixei o espaço entre os botões bem curtinho (5px), para ficarem grudados. */
+        gap: 5px;
+    }
+
+    /* ITENS DO MENU*/
+    nav ul li {
+        /* Defini 100% para todas as barrinhas cinzas terem exatamente o mesmo tamanho. */
+        width: 100%;
+        background-color: #636060;
+
+    }
+
+    /* LINKS DO MENU*/
+    nav ul li a {
+        /* Mudei para block para o link virar um "bloquinho" e aceitar fundo e tamanho. */
+        display: block;
+        /* Coloquei o fundo cinza claro */
+        background-color: #6e6d6d;
+        /* Pintei a letra de cinza escuro para dar para ler bem. */
+        color: #2b2a2a;
+        padding: 8px 12px;
+        /* Coloquei essa bordinha fina para desenhar o botão. */
+        border: 1px solid #ccc;
+        /* Centralizei o texto dentro da caixinha cinza. */
+        text-align: center;
+        /* Dei uma arredondada de leve nos cantos para ficar mais bonito. */
+        border-radius: 4px;
+        font-size: 20px;
+    }
+
+    /* GALERIA*/
+    section {
+        /* Fiz as fotos ficarem uma embaixo da outra em vez de lado a lado. */
+        flex-direction: column;
+        /* Centralizei as fotos no meio da tela. */
+        align-items: center;
+        /* Dei um espaço de 20px entre uma foto e outra. */
+        gap: 20px;
+    }
+
+    article {
+        flex: 100%;
+    }
